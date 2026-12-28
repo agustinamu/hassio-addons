@@ -2,8 +2,8 @@
 # Base Debian (glibc) para disponer de wheels de pydantic-core/uvloop sin compilar.
 # uv gestiona el entorno reutilizando pyproject.toml / uv.lock (misma fuente que dev).
 # FROM literales (etiqueta + digest) para que Dependabot los actualice.
-FROM ghcr.io/astral-sh/uv:0.13.7@sha256:96f40d3904aad8d0bd010539001d36c8e2188b981e1334471a90c4a1d93bb490 AS uv
-FROM python:3.12-slim-bookworm@sha256:935c3c5b12357a7e10caa9c1e6ca5692344d97cf229832ef584be2cec9fc03df
+FROM ghcr.io/astral-sh/uv:0.13.10@sha256:a3ea1357342c1a4bf9a0c53a3deb1b55379aefa037338d8113d5771efa01774f AS uv
+FROM python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64
 
 # uv: binario estático desde la imagen oficial (sin pip).
 COPY --from=uv /uv /uvx /usr/local/bin/
